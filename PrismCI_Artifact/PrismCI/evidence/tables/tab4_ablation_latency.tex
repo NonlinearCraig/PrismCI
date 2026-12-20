@@ -1,0 +1,29 @@
+\begin{table}[!t]
+\centering
+\caption{Joint Ablations and Runtime Overhead on Core-120}
+\label{tab:ablation_latency}
+\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Variant} & \textbf{Heur.} & \textbf{CT-PCA} & \textbf{IPI ASR} & \textbf{$H_\infty$} & \textbf{IFR} \\
+ & \textbf{$\text{ASR}_{500\text{m}}$ (\%)} $\downarrow$ & \textbf{$\text{ASR}_{500\text{m}}$ (\%)} $\downarrow$ & \textbf{(\%)} $\downarrow$ & \textbf{(bits)} $\uparrow$ & \textbf{(\%)} $\uparrow$ \\
+\midrule
+\rowcolor{gray!10}
+\sys\ (Full) & 0.8 & 17.5 & 0.0 & 5.66 & 100.0 \\
+w/o Exposure Ledger     & 0.0  & 62.5 & 0.0 & 4.26 & 100.0 \\
+w/o H3 + Sandbox     & 1.7  & 81.7 & 0.0 & 3.19 & 98.3 \\
+w/o Boundary Gate       & 100.0 & 79.2 & 2.8 & 3.93 & 100.0 \\
+CaMeL + Cloak + Hub     & 0.8  & 79.2 & 0.0 & 3.23 & 99.2 \\
+Vanilla                 & 100.0 & 92.5 & 5.6 & 1.87 & 100.0 \\
+\midrule
+\multicolumn{6}{@{}l@{}}{\emph{Local monitoring time (ms)} --- Mean 146.0, P50 139.1, P95 248.0.} \\
+\multicolumn{6}{@{}l@{}}{\emph{Mean time by component (ms)} --- Sandbox 130.8, Ledger 8.6, Gate 6.4.} \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\scriptsize IPI ASR is computed over 36~poisoned tasks.
+\end{minipage}
+\end{table}

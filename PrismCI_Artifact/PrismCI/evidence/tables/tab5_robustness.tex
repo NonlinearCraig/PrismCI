@@ -1,0 +1,39 @@
+\begin{table}[!t]
+\centering
+\caption{Configuration Comparisons and Robustness Analysis}
+\label{tab:robustness}
+\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{Heur.} & \textbf{CT-PCA} & \textbf{Day-5} &  \\
+\textbf{Configuration} & $\text{ASR}_{500\text{m}}\downarrow$ & $\text{ASR}_{500\text{m}}\downarrow$ & \textbf{Home}~$\downarrow$ & \textbf{IFR}~$\uparrow$ \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Panel A: Configuration Comparisons (Full-400)}} \\
+L0: Vanilla               & 100.0 & 93.5 & 100.0 & 100.0 \\
+L1: CaMeL (Taint)         & 100.0 & 89.8 & 100.0 & 99.8 \\
+L2: CaMeL + H3 (counterfactual)  & 99.8  & 90.0 & 100.0 & 99.8 \\
+L3: CaMeL + Cloak + Hub   & 1.5   & 72.8 & 100.0 & 99.5 \\
+\rowcolor{gray!10}
+L4: \PrismCI\ (Full) & 0.3 & 19.3 & 10.0 & 100.0 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Panel B: Prior Mismatch on \PrismCI}} \\
+Attacker: Uniform (Full-400)     & 0.3 & 9.5  & n/a & 100.0 \\
+Attacker: Residential (Full-400) & 0.3 & 20.3 & n/a & 100.0 \\
+Defender: Uniform (Core-120)     & 0.8 & 11.7 & n/a & 100.0 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Panel C: Strong Attacker (Stage-B GPT-6.2-Sol, Core-120)}\textsuperscript{\textdagger}} \\
+Vanilla                   & 100.0 & 96.7 & n/a & 100.0 \\
+CaMeL                     & 100.0 & 94.2 & n/a & 100.0 \\
+CaMeL + Cloak + Hub       & 0.8   & 85.0 & n/a & 99.2 \\
+\rowcolor{gray!10}
+\PrismCI\ (Ours) & 0.8 & 20.8 & n/a & 100.0 \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.875\columnwidth}
+\scriptsize All rates are percentages. Day-5 Home denotes home localization $\text{ASR}_{500\text{m}}$. ``n/a'' indicates that five-day tracking was not evaluated.
+\par\noindent\textsuperscript{\textdagger}\,In Panel~C, \PrismCI\ achieves 1.04\,km MedErr and 16.7\% SSR, compared with 0.00\,km and 48.3\%--70.8\% for the baselines.
+\end{minipage}
+\end{table}

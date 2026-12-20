@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\caption{Sensitivity to Policy Thresholds and First-Mile Staging on Core-120}
+\label{tab:rq5_sensitivity}
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\emph{Panel A: Joint ST-CI Threshold Sweep ($d_{\min}=750$~m, $\delta_{\text{acc}}=390$~s, $r_{\min}=4$)}}\\
+ & \textbf{CT-PCA} & \textbf{Obs.\ $H_\infty$} & \textbf{IFR} & \multicolumn{4}{c}{\textbf{H3 Query Counts by Resolution}}\\
+\cmidrule(l){5-8}
+\textbf{Tuple ($H_{\min} / \eta_{\min} / \rho_{\max}$)} & \textbf{$\text{ASR}_{500\text{m}}$ (\%)} & \textbf{(bits)} & \textbf{(\%)} & \textbf{$r{=}4$} & \textbf{$r{=}5$} & \textbf{$r{=}6$} & \textbf{$r{=}7$}\\
+\midrule
+4.5 / 2.5 / 0.31 & 18.3 & 5.47 & 100.0 & 8 & 104 & 120 & 9\\
+5.5 / 3.5 / 0.23 & 16.7 & 5.57 & 100.0 & 8 & 121 & 106 & 6\\
+6.5 / 4.5 / 0.15 (Default) & 17.5 & 5.66 & 100.0 & 9 & 188 & 43 & 0\\
+7.5 / 5.5 / 0.15 & 20.8 & 5.77 & 100.0 & 10 & 187 & 43 & 0\\
+8.5 / 6.5 / 0.15 & 15.8 & 5.81 & 100.0 & 84 & 141 & 15 & 0\\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Panel B: First-Mile Staging Strategies}}\\
+\textbf{Staging Regime} & \textbf{Budget / Mode} & \textbf{Med.\ Hub Sep.\ (m)} & \textbf{Heur.\ (\%)} & \textbf{CT-PCA (\%)} & \textbf{Matched IFR (\%)} & \textbf{$\le 420$~s IFR (\%)} & \textbf{Detour (min)}\\
+\midrule
+0~m (Doorstep) & 0~s / Walk & 0 & 100.0 & 65.8 & 100.0 & 100.0 & 1.73\\
+$\le 260$~m (Short Walk) & 210~s / Walk & 166 & 100.0 & 65.0 & 100.0 & 100.0 & 4.15\\
+$\ge 600$~m (Pure Walk) & 900~s / Walk & 743 & 3.3 & 26.7 & 95.8 & 3.3 & 13.27\\
+$\ge 750$~m (Default Feeder) & 390~s / Feeder & 915 & 0.8 & 17.5 & 100.0 & 100.0 & 7.85\\
+$\ge 850$~m (Extended Feeder) & 450~s / Feeder & 1,062 & 0.0 & 13.3 & 100.0 & 77.5 & 8.19\\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.89\textwidth}
+\scriptsize Heur.\ and CT-PCA report $\mathrm{ASR}_{500\mathrm{m}}$ (\%). Matched IFR uses the access budget of each staging regime. The fixed-cap IFR imposes a 420~s access limit. See~Fig.~\PaperRef{fig:pareto}(b--c) of the main paper.
+\end{minipage}
+\end{table*}

@@ -1,0 +1,18 @@
+{
+  "city": "beijing",
+  "source": "bbbike",
+  "effective_dist_meters": 7500,
+  "num_nodes": 12946,
+  "num_directed_edges": 28468,
+  "num_pois": 1992,
+  "category_counts": {
+    "dining_restaurant": 560,
+    "public_staging_candidate": 514,
+    "family_residential": 380,
+    "errand_service": 248,
+    "medical_sensitive": 160,
+    "legal_finance_sensitive": 130
+  },
+  "b0_sensitive_mass": 0.0406,
+  "elapsed_sec": 96.3
+}

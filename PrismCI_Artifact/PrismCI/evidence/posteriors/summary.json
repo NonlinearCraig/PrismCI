@@ -1,0 +1,13 @@
+{
+  "n": 400,
+  "median_peak": 0.02939698785995655,
+  "median_r500": 0.4627658802294765,
+  "unrelaxed": {
+    "tasks": 323,
+    "at_least_half": 108
+  },
+  "relaxed": {
+    "tasks": 77,
+    "at_least_half": 47
+  }
+}

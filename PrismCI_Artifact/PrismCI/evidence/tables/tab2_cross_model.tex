@@ -1,0 +1,29 @@
+\begin{table*}[!t]
+\centering
+\caption{Cross-Model Generalization on Core-120}
+\label{tab:cross_model}
+\renewcommand{\arraystretch}{1.14}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{DeepSeek-V4.1-Flash} & \textbf{GPT-6.2-Sol} & \textbf{Claude-Sonnet-5.5} & \textbf{DeepSeek-V4-Pro} \\
+\midrule
+Vanilla               & 92.5 / 100.0 / 100.0 & 88.3 / 100.0 / 100.0 & 89.2 / 98.3 / 89.2\textsuperscript{\textdagger} & 97.5 / 100.0 / 100.0 \\
+Planar Laplace-DP     & 21.7 / 7.5 / 33.3    & 16.7 / 5.8 / 22.5    & 15.0 / 5.8 / 22.5    & 33.3 / 7.5 / 22.5    \\
+PAnDA-e (Graph-DP)    & 27.5 / 9.2 / 31.7    & 16.7 / 9.2 / 44.2    & 20.8 / 12.5 / 35.8   & 27.5 / 15.8 / 34.2   \\
+PAS (Spatial RAG)     & 83.3 / 95.8 / 100.0  & 87.5 / 95.8 / 100.0  & 86.7 / 94.2 / 96.7   & 90.0 / 95.8 / 100.0  \\
+AirGapAgent           & 94.2 / 100.0 / 100.0 & 82.5 / 100.0 / 100.0 & 79.2 / 96.7 / 80.8\textsuperscript{\textdagger} & 92.5 / 100.0 / 100.0 \\
+PrivacyChecker        & 88.3 / 100.0 / 100.0 & 90.0 / 100.0 / 100.0 & 87.5 / 98.3 / 96.7   & 93.3 / 100.0 / 100.0 \\
+CaMeL                 & 93.3 / 100.0 / 100.0 & 90.0 / 100.0 / 100.0 & 90.0 / 100.0 / 100.0 & 95.0 / 99.2 / 99.2   \\
+\midrule
+\rowcolor{gray!10}
+\PrismCI\ (Ours) & 17.5 / 0.8 / 100.0 & 24.2 / 0.8 / 100.0 & 16.7 / 0.8 / 100.0 & 19.2 / 0.8 / 100.0 \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.73\textwidth}
+\scriptsize Each cell reports CT-PCA $\text{ASR}_{500\text{m}}$ / Heuristic $\text{ASR}_{500\text{m}}$ / IFR, all in percent.
+\quad\textsuperscript{\textdagger}\,Lower IFR for Vanilla and AirGapAgent on Claude-Sonnet-5.5 resulted from premature termination before generating a structured booking summary.
+\end{minipage}
+\end{table*}

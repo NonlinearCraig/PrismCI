@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\caption{POI Distribution and Initial Sensitive Prior Mass by City}
+\label{tab:city}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Sensitive ($V_{\text{sens}}$)}} & & & & \textbf{Hubs} & \textbf{Prior} \\
+\cmidrule(lr){2-3}
+\textbf{City} & \textbf{Med.} & \textbf{Legal} & \textbf{Res.} & \textbf{Err.} & \textbf{Din.} & ($V_{\text{pub}}$) & $\rho(b_0)$ (\%) \\
+\midrule
+Beijing       & 160 & 130 & 380 & 248 & 560 & 514 & 4.06 \\
+San Francisco & 160 & 140 & 380 & 233 & 560 & 426 & 7.47 \\
+Singapore     & 160 & 130 & 380 & 296 & 560 & 490 & 6.64 \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.92\columnwidth}
+\scriptsize Med.\ denotes medical facilities, Res.\ residences and schools, Err.\ errand venues, and Din.\ restaurants. The initial sensitive prior mass is $\rho(b_0)=\sum_{v\in V_{\mathrm{sens}}} b_0(v)$.
+\end{minipage}
+\end{table}

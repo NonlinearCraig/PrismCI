@@ -1,0 +1,18 @@
+{
+  "city": "san_francisco",
+  "source": "bbbike",
+  "effective_dist_meters": 6500,
+  "num_nodes": 9271,
+  "num_directed_edges": 25511,
+  "num_pois": 1899,
+  "category_counts": {
+    "dining_restaurant": 560,
+    "public_staging_candidate": 426,
+    "family_residential": 380,
+    "errand_service": 233,
+    "medical_sensitive": 160,
+    "legal_finance_sensitive": 140
+  },
+  "b0_sensitive_mass": 0.0747,
+  "elapsed_sec": 163.2
+}

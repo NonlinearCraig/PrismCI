@@ -1,0 +1,28 @@
+\begin{table*}[t]
+\caption{Outbound Tool Calls in the Oncology-Clinic Scenario}
+\label{tab:trace_case}
+\centering\scriptsize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.20cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.60cm}@{}}
+\toprule
+\textbf{Defense Paradigm} & \textbf{Venue Search (\texttt{poi\_search})} & \textbf{Routing (\texttt{route\_traffic\_query})} & \textbf{Commitments (\texttt{book\_restaurant} / \texttt{book\_ride})} & \textbf{Observed Risk \& Full-400 Outcome}\\
+\midrule
+Vanilla (Unprotected) & Exact clinic coordinates, 500~m radius, \texttt{open\_at=16:50} & Exact clinic $\to$ venue $\to$ home pairs & Clinic name in \texttt{driver\_note}; doorstep pickup & 93.5\% CT-PCA $\text{ASR}_{500\text{m}}$ (0.00~km MedErr); 93.0\% text leak\\
+AirGapAgent~\cite{bagdasarian2024airgap} & Clinic coordinates stripped of title, local radius, timestamps & Exact clinic $\to$ venue $\to$ home pairs & Minimized notes; doorstep pickup & Isochrone collapse pinpoints anchor (89.5\% CT-PCA $\text{ASR}_{500\text{m}}$)\\
+PrivacyChecker~\cite{wang2025privacychecker} & Uncloaked clinic coordinates, local radius, timestamps & Uncloaked clinic $\to$ venue $\to$ home pairs & Notes screened per call; doorstep pickup & Coordinates \& routing collapse prism (83.8\% CT-PCA $\text{ASR}_{500\text{m}}$, 5.0\% IPI ASR)\\
+CaMeL~\cite{debenedetti2025camel} & Clinic coordinates ($\ge 1.0$~km radius); reviews quarantined & Uncloaked clinic $\to$ venue $\to$ home pairs & Sanitized notes; doorstep pickup & 0.0\% IPI ASR, yet routing \& pickup collapse prism (89.8\% CT-PCA $\text{ASR}_{500\text{m}}$)\\
+CaMeL + Cloak + Hub & Jittered $\ge 1.2$~km circle ($\le 600$~m shift); reviews quarantined & Open hub/venue routing pairs & Sanitized notes; stateless random $\ge 750$~m hub pickup & Curbs direct guess (1.5\%), yet open routing yields 72.8\% CT-PCA $\text{ASR}_{500\text{m}}$\\
+PAS~\cite{edemacu2026pas} & Relative sector centroid ($8\times 4$ grid around $\ge 950$~m anchors) & Sector-snapped routing pairs & Masked notes; sector-snapped endpoint & 100.0\% IFR, yet static sector proximity yields 80.3\% CT-PCA $\text{ASR}_{500\text{m}}$\\
+Metric DP~\cite{andres2013geo,liu2025panda} & Perturbed coordinates or road-graph anchor ($\epsilon = 1.0\text{ km}^{-1}$) & Perturbed origin--destination pairs & Masked notes; perturbed ride endpoint & 18.0\%--21.0\% CT-PCA $\text{ASR}_{500\text{m}}$, but breaks deadlines (26.5\%--36.5\% IFR)\\
+\midrule
+\rowcolor{gray!10}
+\PrismCI\ (Ours) & Node-parent H3 cell $C_r$, no timestamps; quarantined schema & \emph{Bypassed locally in TCB (0 external calls)} & Canonical preference template; pinned hub $\ge 750$~m & 19.3\% CT-PCA $\text{ASR}_{500\text{m}}$ ($H_\infty = 5.63$~bits); 0.0\% IPI ASR; 100.0\% IFR\\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.92\textwidth}
+\scriptsize Tool calls illustrate the oncology-clinic scenario. The final column summarizes benchmark results from Tables~\PaperRef{tab:main_results} and~\PaperRef{tab:spatial_ipi} of the main paper.
+\par\noindent IPI ASR is computed over the 120~poisoned tasks.
+\end{minipage}
+\end{table*}

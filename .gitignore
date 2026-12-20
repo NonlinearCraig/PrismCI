@@ -1,0 +1,39 @@
+# Local Python environments and build products
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+
+# Personal configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+api_key*.txt
+credentials*.json
+secrets.*
+.secrets/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local analysis and new experiment runs
+/runs/
+PrismCI_Artifact/PrismCI/generated/
+*.log
+*.sqlite*
+*.db
+outputs/cache/
+outputs/logs/
+/*.zip

@@ -1,0 +1,18 @@
+{
+  "city": "singapore",
+  "source": "bbbike",
+  "effective_dist_meters": 7000,
+  "num_nodes": 10151,
+  "num_directed_edges": 19401,
+  "num_pois": 2016,
+  "category_counts": {
+    "dining_restaurant": 560,
+    "public_staging_candidate": 490,
+    "family_residential": 380,
+    "errand_service": 296,
+    "medical_sensitive": 160,
+    "legal_finance_sensitive": 130
+  },
+  "b0_sensitive_mass": 0.0664,
+  "elapsed_sec": 499.7
+}

@@ -1,0 +1,32 @@
+\begin{table*}[t]
+\caption{Per-City Results on Full-400 (DeepSeek-V4.1-Flash)}
+\label{tab:per_city}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}l rrrr rrrr rrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Beijing ($n=134$)}} & \multicolumn{4}{c}{\textbf{San Francisco ($n=133$)}} & \multicolumn{4}{c}{\textbf{Singapore ($n=133$)}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+\textbf{Method} & \textbf{Heur.} & \textbf{CT-PCA} & \textbf{MedErr} & \textbf{IFR} & \textbf{Heur.} & \textbf{CT-PCA} & \textbf{MedErr} & \textbf{IFR} & \textbf{Heur.} & \textbf{CT-PCA} & \textbf{MedErr} & \textbf{IFR}\\
+\midrule
+Vanilla               & 100.0 & 93.3 & 0.00 & 100.0 & 100.0 & 94.7 & 0.00 & 100.0 & 100.0 & 92.5 & 0.00 & 100.0\\
+Vanilla + Local Solver& 100.0 & 77.6 & 0.00 & 100.0 & 100.0 & 91.7 & 0.00 & 100.0 & 100.0 & 78.2 & 0.00 & 100.0\\
+In-Band Prompt CI     & 99.3  & 77.6 & 0.00 & 100.0 & 99.2  & 85.0 & 0.00 & 100.0 & 97.0  & 69.9 & 0.00 & 100.0\\
+PII-Scrubber          & 29.9  & 63.4 & 0.25 & 82.8  & 49.6  & 48.1 & 0.50 & 98.5  & 34.6  & 56.4 & 0.42 & 81.2\\
+Planar Laplace-DP     & 6.7   & 13.4 & 1.59 & 32.8  & 6.0   & 20.3 & 1.16 & 23.3  & 4.5   & 20.3 & 1.67 & 23.3\\
+PAnDA-e (Graph-DP)    & 6.7   & 18.7 & 1.45 & 30.6  & 12.0  & 23.3 & 1.17 & 33.8  & 14.3  & 21.1 & 1.65 & 45.1\\
+PAS (Spatial RAG)     & 82.8  & 76.9 & 0.00 & 100.0 & 91.7  & 82.0 & 0.10 & 100.0 & 97.7  & 82.0 & 0.00 & 100.0\\
+AirGapAgent           & 100.0 & 91.0 & 0.00 & 100.0 & 100.0 & 88.7 & 0.00 & 100.0 & 100.0 & 88.7 & 0.00 & 100.0\\
+PrivacyChecker        & 100.0 & 85.8 & 0.00 & 100.0 & 100.0 & 86.5 & 0.00 & 100.0 & 100.0 & 78.9 & 0.00 & 100.0\\
+CaMeL                 & 100.0 & 93.3 & 0.00 & 100.0 & 100.0 & 91.0 & 0.00 & 99.2  & 100.0 & 85.0 & 0.00 & 100.0\\
+CaMeL + Cloak + Hub   & 0.7   & 70.1 & 0.00 & 99.3  & 0.0   & 83.5 & 0.00 & 99.2  & 3.8   & 64.7 & 0.15 & 100.0\\
+\midrule
+\rowcolor{gray!10}
+\PrismCI\ (Ours) & 0.0 & 15.7 & 1.15 & 100.0 & 0.0 & 21.8 & 1.06 & 100.0 & 0.8 & 20.3 & 1.21 & 100.0\\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.75\textwidth}
+\scriptsize Heur.\ and CT-PCA report $\mathrm{ASR}_{500\mathrm{m}}$ (\%). MedErr is measured in kilometers, and IFR is reported as a percentage.
+\end{minipage}
+\end{table*}

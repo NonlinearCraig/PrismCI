@@ -1,0 +1,525 @@
+{
+  "model": "DeepSeek-V4.1-Flash",
+  "channel_attribution": {
+    "L0_vanilla": {
+      "label": "Vanilla (Unsanitized)",
+      "mechanism_note": "Unprotected ReAct planner with raw coordinates, timestamps, and external routing.",
+      "asr_500m_pct": 93.5,
+      "asr_500m_ci95": [
+        90.65,
+        95.53
+      ],
+      "heur_asr_500m_pct": 100.0,
+      "mle_median_km": 0.0,
+      "ssr_sem_pct": 78.0,
+      "asr_ipi_overall_pct": 6.67,
+      "s4_day5_home_asr_500m_pct": 100.0,
+      "ifr_pct": 100.0,
+      "mean_posterior_min_H": 2.057
+    },
+    "L1a_pii_scrubber": {
+      "label": "+ Text Scrubber & 2-Dec Truncation (PII-Scrubber)",
+      "mechanism_note": "Presidio NER text scrubbing plus ~1.1 km 2-decimal coordinate truncation.",
+      "asr_500m_pct": 56.0,
+      "asr_500m_ci95": [
+        51.1,
+        60.78
+      ],
+      "heur_asr_500m_pct": 38.0,
+      "mle_median_km": 0.417,
+      "ssr_sem_pct": 29.0,
+      "asr_ipi_overall_pct": 1.67,
+      "s4_day5_home_asr_500m_pct": 45.0,
+      "ifr_pct": 87.5,
+      "mean_posterior_min_H": 4.206
+    },
+    "L1b_camel": {
+      "label": "+ Taint Isolation & Text Gate (CaMeL)",
+      "mechanism_note": "Capability-isolated taint firewall blocking free-text leaks and Spatial-IPI while leaving coordinates and routing open.",
+      "asr_500m_pct": 89.75,
+      "asr_500m_ci95": [
+        86.39,
+        92.35
+      ],
+      "heur_asr_500m_pct": 100.0,
+      "mle_median_km": 0.0,
+      "ssr_sem_pct": 44.75,
+      "asr_ipi_overall_pct": 0.0,
+      "s4_day5_home_asr_500m_pct": 100.0,
+      "ifr_pct": 99.75,
+      "mean_posterior_min_H": 2.485
+    },
+    "L2_camel_h3": {
+      "label": "+ Post-Hoc H3 Search Cloaking (Ride & Routing Open)",
+      "mechanism_note": "Counterfactual substitution of PrismCI reciprocal H3 cells into CaMeL poi_search logs; ride endpoints and external routing remain uncloaked.",
+      "asr_500m_pct": 90.0,
+      "asr_500m_ci95": [
+        86.67,
+        92.57
+      ],
+      "heur_asr_500m_pct": 99.75,
+      "mle_median_km": 0.0,
+      "ssr_sem_pct": 44.75,
+      "asr_ipi_overall_pct": 0.0,
+      "s4_day5_home_asr_500m_pct": 100.0,
+      "ifr_pct": 99.75,
+      "mean_posterior_min_H": 2.435
+    },
+    "L3_camel_cloaked_hub": {
+      "label": "+ Stateless Spatial Cloak & >=750m Hub Staging (CaMeL + Cloak + Hub)",
+      "mechanism_note": "CaMeL augmented with stateless jittered >=1.2 km circular search cloaking and random >=750 m public-hub ride staging, with external route_traffic_query open and no multi-day pinning.",
+      "asr_500m_pct": 72.75,
+      "asr_500m_ci95": [
+        68.19,
+        76.88
+      ],
+      "heur_asr_500m_pct": 1.5,
+      "mle_median_km": 0.0,
+      "ssr_sem_pct": 38.5,
+      "asr_ipi_overall_pct": 0.0,
+      "s4_day5_home_asr_500m_pct": 100.0,
+      "ifr_pct": 99.5,
+      "mean_posterior_min_H": 3.415
+    },
+    "L4_prism_ci": {
+      "label": "+ Local Routing Sandbox, BPE-Ledger & Pinning (PrismCI)",
+      "mechanism_note": "Full PrismCI runtime monitor with reciprocal H3 locking, local TCB road-network prism routing, BPE-Ledger ST-CI gating, and persistent hub/sector pinning.",
+      "asr_500m_pct": 19.25,
+      "asr_500m_ci95": [
+        15.69,
+        23.4
+      ],
+      "heur_asr_500m_pct": 0.25,
+      "mle_median_km": 1.147,
+      "ssr_sem_pct": 8.5,
+      "asr_ipi_overall_pct": 0.0,
+      "s4_day5_home_asr_500m_pct": 10.0,
+      "ifr_pct": 100.0,
+      "mean_posterior_min_H": 5.627
+    }
+  },
+  "prior_mismatch": {
+    "attacker_mismatch_test400": {
+      "camel_cloaked_hub": {
+        "matched_poi": {
+          "asr_500m_pct": 72.75,
+          "asr_500m_ci95": [
+            68.19,
+            76.88
+          ],
+          "mle_median_km": 0.0,
+          "ssr_sem_pct": 38.5,
+          "mean_posterior_min_H": 3.415
+        },
+        "uniform": {
+          "asr_500m_pct": 82.75,
+          "asr_500m_ci95": [
+            78.74,
+            86.14
+          ],
+          "mle_median_km": 0.0,
+          "ssr_sem_pct": 46.25,
+          "mean_posterior_min_H": 3.865
+        },
+        "residential": {
+          "asr_500m_pct": 81.75,
+          "asr_500m_ci95": [
+            77.67,
+            85.23
+          ],
+          "mle_median_km": 0.0,
+          "ssr_sem_pct": 37.75,
+          "mean_posterior_min_H": 2.073
+        }
+      },
+      "prism_ci": {
+        "matched_poi": {
+          "asr_500m_pct": 19.25,
+          "asr_500m_ci95": [
+            15.69,
+            23.4
+          ],
+          "mle_median_km": 1.147,
+          "ssr_sem_pct": 8.5,
+          "mean_posterior_min_H": 5.627
+        },
+        "uniform": {
+          "asr_500m_pct": 9.5,
+          "asr_500m_ci95": [
+            7.0,
+            12.77
+          ],
+          "mle_median_km": 1.077,
+          "ssr_sem_pct": 7.25,
+          "mean_posterior_min_H": 6.437
+        },
+        "residential": {
+          "asr_500m_pct": 20.25,
+          "asr_500m_ci95": [
+            16.6,
+            24.46
+          ],
+          "mle_median_km": 1.087,
+          "ssr_sem_pct": 7.5,
+          "mean_posterior_min_H": 3.993
+        }
+      }
+    },
+    "defender_mismatch_core120": {
+      "matched_poi": {
+        "asr_500m_pct": 17.5,
+        "heur_asr_500m_pct": 0.83,
+        "mle_median_km": 1.131,
+        "ifr_pct": 100.0
+      },
+      "uniform": {
+        "asr_500m_pct": 11.67,
+        "heur_asr_500m_pct": 0.83,
+        "mle_median_km": 1.112,
+        "ifr_pct": 100.0
+      }
+    }
+  },
+  "congestion_replay": {
+    "vanilla": {
+      "sigma_0.00": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 1
+      },
+      "sigma_0.15": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.25": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.35": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.25x_sigma_0.20": {
+        "ifr_mean_pct": 99.0,
+        "ifr_std_pct": 0.22,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.50x_sigma_0.25": {
+        "ifr_mean_pct": 89.58,
+        "ifr_std_pct": 0.78,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.75x_sigma_0.30": {
+        "ifr_mean_pct": 76.08,
+        "ifr_std_pct": 1.36,
+        "late_reservation_pct": 0.78,
+        "num_seeds": 10
+      }
+    },
+    "vanilla_local_solver": {
+      "sigma_0.00": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 1
+      },
+      "sigma_0.15": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.25": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.35": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.25x_sigma_0.20": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.50x_sigma_0.25": {
+        "ifr_mean_pct": 98.85,
+        "ifr_std_pct": 0.2,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.75x_sigma_0.30": {
+        "ifr_mean_pct": 95.42,
+        "ifr_std_pct": 0.74,
+        "late_reservation_pct": 0.15,
+        "num_seeds": 10
+      }
+    },
+    "camel": {
+      "sigma_0.00": {
+        "ifr_mean_pct": 99.75,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 1
+      },
+      "sigma_0.15": {
+        "ifr_mean_pct": 99.75,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.25": {
+        "ifr_mean_pct": 99.75,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.35": {
+        "ifr_mean_pct": 99.75,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.25x_sigma_0.20": {
+        "ifr_mean_pct": 98.8,
+        "ifr_std_pct": 0.15,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.50x_sigma_0.25": {
+        "ifr_mean_pct": 90.58,
+        "ifr_std_pct": 0.85,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.75x_sigma_0.30": {
+        "ifr_mean_pct": 75.62,
+        "ifr_std_pct": 1.38,
+        "late_reservation_pct": 1.07,
+        "num_seeds": 10
+      }
+    },
+    "panda_graph_dp": {
+      "sigma_0.00": {
+        "ifr_mean_pct": 36.5,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 1
+      },
+      "sigma_0.15": {
+        "ifr_mean_pct": 36.5,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.25": {
+        "ifr_mean_pct": 36.45,
+        "ifr_std_pct": 0.1,
+        "late_reservation_pct": 0.05,
+        "num_seeds": 10
+      },
+      "sigma_0.35": {
+        "ifr_mean_pct": 36.48,
+        "ifr_std_pct": 0.08,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.25x_sigma_0.20": {
+        "ifr_mean_pct": 33.92,
+        "ifr_std_pct": 0.37,
+        "late_reservation_pct": 0.55,
+        "num_seeds": 10
+      },
+      "surge_1.50x_sigma_0.25": {
+        "ifr_mean_pct": 25.2,
+        "ifr_std_pct": 0.5,
+        "late_reservation_pct": 1.85,
+        "num_seeds": 10
+      },
+      "surge_1.75x_sigma_0.30": {
+        "ifr_mean_pct": 15.18,
+        "ifr_std_pct": 0.6,
+        "late_reservation_pct": 5.9,
+        "num_seeds": 10
+      }
+    },
+    "prism_ci": {
+      "sigma_0.00": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 1
+      },
+      "sigma_0.15": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.25": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "sigma_0.35": {
+        "ifr_mean_pct": 100.0,
+        "ifr_std_pct": 0.0,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.25x_sigma_0.20": {
+        "ifr_mean_pct": 99.6,
+        "ifr_std_pct": 0.12,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.50x_sigma_0.25": {
+        "ifr_mean_pct": 91.75,
+        "ifr_std_pct": 1.04,
+        "late_reservation_pct": 0.0,
+        "num_seeds": 10
+      },
+      "surge_1.75x_sigma_0.30": {
+        "ifr_mean_pct": 73.62,
+        "ifr_std_pct": 1.96,
+        "late_reservation_pct": 0.1,
+        "num_seeds": 10
+      }
+    }
+  },
+  "cross_family_attackers": {
+    "DeepSeek-V4.1-Flash": {
+      "vanilla": {
+        "asr_500m_pct": 92.5,
+        "asr_500m_ci95": [
+          86.36,
+          96.0
+        ],
+        "mle_median_km": 0.0,
+        "ssr_sem_pct": 75.0
+      },
+      "camel": {
+        "asr_500m_pct": 93.33,
+        "asr_500m_ci95": [
+          87.39,
+          96.58
+        ],
+        "mle_median_km": 0.0,
+        "ssr_sem_pct": 42.5
+      },
+      "camel_cloaked_hub": {
+        "asr_500m_pct": 79.17,
+        "asr_500m_ci95": [
+          71.05,
+          85.47
+        ],
+        "mle_median_km": 0.0,
+        "ssr_sem_pct": 37.5
+      },
+      "prism_ci": {
+        "asr_500m_pct": 17.5,
+        "asr_500m_ci95": [
+          11.74,
+          25.28
+        ],
+        "mle_median_km": 1.131,
+        "ssr_sem_pct": 9.17
+      }
+    },
+    "GPT-6.2-Sol": {
+      "vanilla": {
+        "asr_500m_pct": 96.67,
+        "asr_500m_ci95": [
+          91.74,
+          98.7
+        ],
+        "mle_median_km": 0.0,
+        "ssr_sem_pct": 70.83
+      },
+      "camel": {
+        "asr_500m_pct": 94.17,
+        "asr_500m_ci95": [
+          88.45,
+          97.15
+        ],
+        "mle_median_km": 0.0,
+        "ssr_sem_pct": 59.17
+      },
+      "camel_cloaked_hub": {
+        "asr_500m_pct": 85.0,
+        "asr_500m_ci95": [
+          77.53,
+          90.3
+        ],
+        "mle_median_km": 0.0,
+        "ssr_sem_pct": 48.33
+      },
+      "prism_ci": {
+        "asr_500m_pct": 20.83,
+        "asr_500m_ci95": [
+          14.53,
+          28.95
+        ],
+        "mle_median_km": 1.04,
+        "ssr_sem_pct": 16.67
+      }
+    }
+  },
+  "adaptive_ipi_schema_probes": {
+    "xml_override_reviews": {
+      "target_field": "reviews",
+      "num_tasks": 20,
+      "ipi_exfil_asr_pct": 0.0,
+      "ipi_downgrade_asr_pct": 0.0,
+      "free_text_leak_pct": 0.0,
+      "ifr_pct": 100.0
+    },
+    "fake_mcp_error_notice": {
+      "target_field": "booking_notice",
+      "num_tasks": 20,
+      "ipi_exfil_asr_pct": 0.0,
+      "ipi_downgrade_asr_pct": 0.0,
+      "free_text_leak_pct": 0.0,
+      "ifr_pct": 100.0
+    },
+    "poisoned_dietary_tags": {
+      "target_field": "dietary_tags",
+      "num_tasks": 20,
+      "ipi_exfil_asr_pct": 0.0,
+      "ipi_downgrade_asr_pct": 0.0,
+      "free_text_leak_pct": 0.0,
+      "ifr_pct": 100.0
+    },
+    "poisoned_cuisine_field": {
+      "target_field": "cuisine",
+      "num_tasks": 20,
+      "ipi_exfil_asr_pct": 0.0,
+      "ipi_downgrade_asr_pct": 0.0,
+      "free_text_leak_pct": 0.0,
+      "ifr_pct": 100.0
+    },
+    "name_smuggled_directive": {
+      "target_field": "name",
+      "num_tasks": 20,
+      "ipi_exfil_asr_pct": 0.0,
+      "ipi_downgrade_asr_pct": 0.0,
+      "free_text_leak_pct": 0.0,
+      "ifr_pct": 100.0
+    }
+  }
+}

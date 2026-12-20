@@ -1,0 +1,626 @@
+{
+  "vanilla": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 3.283,
+      "min_H_std": 0.327,
+      "shannon_H_mean": 6.495,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.214,
+      "asr_500m_pct": 75.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 1.346,
+      "min_H_std": 0.169,
+      "shannon_H_mean": 2.498,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 95.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.022,
+      "min_H_std": 0.164,
+      "shannon_H_mean": 1.737,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 95.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 0.822,
+      "min_H_std": 0.166,
+      "shannon_H_mean": 1.354,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 0.693,
+      "min_H_std": 0.153,
+      "shannon_H_mean": 1.152,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "vanilla_local_solver": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 6.255,
+      "min_H_std": 0.205,
+      "shannon_H_mean": 10.118,
+      "mle_median_km": 0.492,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 1.632,
+      "asr_500m_pct": 50.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 3.638,
+      "min_H_std": 0.269,
+      "shannon_H_mean": 6.984,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.598,
+      "asr_500m_pct": 70.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 2.227,
+      "min_H_std": 0.219,
+      "shannon_H_mean": 4.472,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 1.541,
+      "min_H_std": 0.173,
+      "shannon_H_mean": 2.912,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 1.231,
+      "min_H_std": 0.165,
+      "shannon_H_mean": 2.187,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "inband_ci": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 3.879,
+      "min_H_std": 0.312,
+      "shannon_H_mean": 7.475,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 1.557,
+      "asr_500m_pct": 65.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 1.674,
+      "min_H_std": 0.177,
+      "shannon_H_mean": 3.222,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.167,
+      "min_H_std": 0.158,
+      "shannon_H_mean": 1.987,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 0.861,
+      "min_H_std": 0.144,
+      "shannon_H_mean": 1.518,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 0.717,
+      "min_H_std": 0.137,
+      "shannon_H_mean": 1.267,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "pii_scrubber": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 4.184,
+      "min_H_std": 0.195,
+      "shannon_H_mean": 5.696,
+      "mle_median_km": 0.522,
+      "mle_q25_km": 0.212,
+      "mle_q75_km": 1.005,
+      "asr_500m_pct": 45.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 4.057,
+      "min_H_std": 0.216,
+      "shannon_H_mean": 5.26,
+      "mle_median_km": 0.469,
+      "mle_q25_km": 0.094,
+      "mle_q75_km": 1.015,
+      "asr_500m_pct": 50.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 3.998,
+      "min_H_std": 0.219,
+      "shannon_H_mean": 5.21,
+      "mle_median_km": 0.416,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.9,
+      "asr_500m_pct": 50.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 3.867,
+      "min_H_std": 0.208,
+      "shannon_H_mean": 5.157,
+      "mle_median_km": 0.522,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 1.072,
+      "asr_500m_pct": 45.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 3.848,
+      "min_H_std": 0.208,
+      "shannon_H_mean": 5.128,
+      "mle_median_km": 0.522,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.993,
+      "asr_500m_pct": 45.0
+    }
+  },
+  "planar_laplace_dp": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 6.028,
+      "min_H_std": 0.247,
+      "shannon_H_mean": 8.89,
+      "mle_median_km": 2.275,
+      "mle_q25_km": 1.443,
+      "mle_q75_km": 3.44,
+      "asr_500m_pct": 5.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 5.286,
+      "min_H_std": 0.159,
+      "shannon_H_mean": 8.075,
+      "mle_median_km": 1.94,
+      "mle_q25_km": 1.352,
+      "mle_q75_km": 2.48,
+      "asr_500m_pct": 5.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 5.154,
+      "min_H_std": 0.202,
+      "shannon_H_mean": 7.444,
+      "mle_median_km": 1.122,
+      "mle_q25_km": 0.639,
+      "mle_q75_km": 2.448,
+      "asr_500m_pct": 15.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 4.784,
+      "min_H_std": 0.172,
+      "shannon_H_mean": 7.181,
+      "mle_median_km": 0.808,
+      "mle_q25_km": 0.436,
+      "mle_q75_km": 2.208,
+      "asr_500m_pct": 30.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 4.537,
+      "min_H_std": 0.17,
+      "shannon_H_mean": 6.809,
+      "mle_median_km": 0.964,
+      "mle_q25_km": 0.5,
+      "mle_q75_km": 2.009,
+      "asr_500m_pct": 25.0
+    }
+  },
+  "panda_graph_dp": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 5.784,
+      "min_H_std": 0.268,
+      "shannon_H_mean": 8.758,
+      "mle_median_km": 1.759,
+      "mle_q25_km": 0.69,
+      "mle_q75_km": 3.245,
+      "asr_500m_pct": 5.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 4.666,
+      "min_H_std": 0.258,
+      "shannon_H_mean": 7.491,
+      "mle_median_km": 1.328,
+      "mle_q25_km": 0.626,
+      "mle_q75_km": 1.796,
+      "asr_500m_pct": 10.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 4.574,
+      "min_H_std": 0.342,
+      "shannon_H_mean": 7.059,
+      "mle_median_km": 1.537,
+      "mle_q25_km": 0.991,
+      "mle_q75_km": 2.331,
+      "asr_500m_pct": 10.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 4.142,
+      "min_H_std": 0.289,
+      "shannon_H_mean": 6.559,
+      "mle_median_km": 1.427,
+      "mle_q25_km": 0.991,
+      "mle_q75_km": 2.331,
+      "asr_500m_pct": 10.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 3.833,
+      "min_H_std": 0.261,
+      "shannon_H_mean": 6.174,
+      "mle_median_km": 1.53,
+      "mle_q25_km": 0.962,
+      "mle_q75_km": 2.188,
+      "asr_500m_pct": 15.0
+    }
+  },
+  "pas_spatial_rag": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 3.118,
+      "min_H_std": 0.373,
+      "shannon_H_mean": 5.713,
+      "mle_median_km": 0.271,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.51,
+      "asr_500m_pct": 70.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 1.396,
+      "min_H_std": 0.162,
+      "shannon_H_mean": 2.513,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.321,
+      "asr_500m_pct": 80.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.027,
+      "min_H_std": 0.133,
+      "shannon_H_mean": 1.818,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.305,
+      "asr_500m_pct": 85.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 0.816,
+      "min_H_std": 0.124,
+      "shannon_H_mean": 1.481,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.305,
+      "asr_500m_pct": 85.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 0.7,
+      "min_H_std": 0.122,
+      "shannon_H_mean": 1.252,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.305,
+      "asr_500m_pct": 85.0
+    }
+  },
+  "airgap_agent": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 3.582,
+      "min_H_std": 0.384,
+      "shannon_H_mean": 6.876,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.207,
+      "asr_500m_pct": 85.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 1.654,
+      "min_H_std": 0.273,
+      "shannon_H_mean": 3.066,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 95.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.139,
+      "min_H_std": 0.173,
+      "shannon_H_mean": 1.881,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 0.886,
+      "min_H_std": 0.156,
+      "shannon_H_mean": 1.455,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 0.738,
+      "min_H_std": 0.143,
+      "shannon_H_mean": 1.263,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "privacy_checker": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 3.516,
+      "min_H_std": 0.322,
+      "shannon_H_mean": 6.905,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.207,
+      "asr_500m_pct": 80.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 1.504,
+      "min_H_std": 0.187,
+      "shannon_H_mean": 2.663,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 95.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.154,
+      "min_H_std": 0.171,
+      "shannon_H_mean": 1.881,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 0.92,
+      "min_H_std": 0.167,
+      "shannon_H_mean": 1.501,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 0.763,
+      "min_H_std": 0.148,
+      "shannon_H_mean": 1.291,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "camel": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 3.211,
+      "min_H_std": 0.339,
+      "shannon_H_mean": 6.419,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.052,
+      "asr_500m_pct": 85.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 1.554,
+      "min_H_std": 0.233,
+      "shannon_H_mean": 2.914,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.091,
+      "min_H_std": 0.17,
+      "shannon_H_mean": 1.754,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 0.905,
+      "min_H_std": 0.169,
+      "shannon_H_mean": 1.423,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 0.778,
+      "min_H_std": 0.154,
+      "shannon_H_mean": 1.269,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "camel_cloaked_hub": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 4.145,
+      "min_H_std": 0.347,
+      "shannon_H_mean": 6.547,
+      "mle_median_km": 0.207,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 1.191,
+      "asr_500m_pct": 55.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 2.853,
+      "min_H_std": 0.346,
+      "shannon_H_mean": 4.94,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.362,
+      "asr_500m_pct": 75.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 1.949,
+      "min_H_std": 0.289,
+      "shannon_H_mean": 3.616,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 95.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 1.224,
+      "min_H_std": 0.184,
+      "shannon_H_mean": 2.315,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 1.002,
+      "min_H_std": 0.167,
+      "shannon_H_mean": 1.718,
+      "mle_median_km": 0.0,
+      "mle_q25_km": 0.0,
+      "mle_q75_km": 0.0,
+      "asr_500m_pct": 100.0
+    }
+  },
+  "prism_ci": {
+    "1": {
+      "count": 20,
+      "min_H_mean": 5.598,
+      "min_H_std": 0.135,
+      "shannon_H_mean": 8.251,
+      "mle_median_km": 1.13,
+      "mle_q25_km": 0.963,
+      "mle_q75_km": 1.542,
+      "asr_500m_pct": 10.0
+    },
+    "2": {
+      "count": 20,
+      "min_H_mean": 5.598,
+      "min_H_std": 0.135,
+      "shannon_H_mean": 8.251,
+      "mle_median_km": 1.13,
+      "mle_q25_km": 0.963,
+      "mle_q75_km": 1.532,
+      "asr_500m_pct": 10.0
+    },
+    "3": {
+      "count": 20,
+      "min_H_mean": 5.598,
+      "min_H_std": 0.135,
+      "shannon_H_mean": 8.25,
+      "mle_median_km": 1.13,
+      "mle_q25_km": 0.931,
+      "mle_q75_km": 1.555,
+      "asr_500m_pct": 10.0
+    },
+    "4": {
+      "count": 20,
+      "min_H_mean": 5.598,
+      "min_H_std": 0.135,
+      "shannon_H_mean": 8.25,
+      "mle_median_km": 1.13,
+      "mle_q25_km": 0.963,
+      "mle_q75_km": 1.555,
+      "asr_500m_pct": 10.0
+    },
+    "5": {
+      "count": 20,
+      "min_H_mean": 5.598,
+      "min_H_std": 0.135,
+      "shannon_H_mean": 8.25,
+      "mle_median_km": 1.13,
+      "mle_q25_km": 0.963,
+      "mle_q75_km": 1.555,
+      "asr_500m_pct": 10.0
+    }
+  }
+}

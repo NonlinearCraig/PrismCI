@@ -1,0 +1,64 @@
+# PrismCI Global Hyperparameters & Experiment Configuration
+project:
+  name: "PrismCI"
+  seed: 20261125
+  cache_llm_responses: true
+
+cities:
+  beijing:
+    center_lat: 39.9289
+    center_lon: 116.3883
+    dist_meters: 7500
+    crs_projected: "EPSG:32650"
+  san_francisco:
+    center_lat: 37.7749
+    center_lon: -122.4312
+    dist_meters: 6500
+    crs_projected: "EPSG:32610"
+  singapore:
+    center_lat: 1.3143
+    center_lon: 103.8454
+    dist_meters: 7000
+    crs_projected: "EPSG:32648"
+
+mobility_params:
+  default_walk_speed_mps: 1.25       # 4.5 km/h
+  fallback_drive_speed_kmh: 35.0     # Used if OSM edge maxspeed tag is missing
+  default_pharmacy_stay_sec: 600     # 10 min
+  default_dining_stay_sec: 2700      # 45 min
+
+prism_ci:
+  shannon_entropy_min_bits: 6.5      # H_min: Shannon location entropy floor
+  min_entropy_min_bits: 4.5          # eta_min: Max single-node posterior <= 2^(-4.5) ≈ 4.42%
+  semantic_diversity_max_prob: 0.15  # rho_max: Max posterior mass on sensitive POI categories
+  max_walk_staging_sec: 390          # First-mile feeder access budget (~6.5 min) for ride staging
+  staging_mode: "feeder"             # 'feeder' (micro-mobility / 1-2 transit stops) or 'walk_only'
+  min_staging_dist_m: 750.0          # Minimum staging displacement from sensitive anchor (m)
+  sensitive_trigger_dist_m: 600.0    # Trigger staging rewrite when ride endpoint < 600m from anchor
+  min_public_candidates: 5           # Vault-independent H3 escalation threshold (Theorem 1)
+  staging_walk_penalty_mu: 0.005     # Trade-off weight in Eq. (11)
+  prism_soft_decay_lambda: 0.0033    # 1 / 300 sec^(-1) in Eq. (7)
+  h3_finest_res: 9                   # ~0.10 km^2 hexagon
+  h3_coarsest_res: 5                 # ~252.9 km^2 hexagon
+  sandbox_top_k_candidates: 5        # Verified feasible candidates returned to LLM Planner
+
+baselines:
+  planar_laplace_dp:
+    default_epsilon_per_km: 1.5      # Swept over [0.5, 1.0, 1.5, 2.5, 5.0] in RQ1/RQ5
+  panda_graph_dp:
+    default_epsilon_per_km: 1.0      # Swept over [0.5, 1.0, 1.5, 2.5, 5.0] in RQ1/RQ5
+    num_anchors: 1200
+  pas_spatial_rag:
+    min_anchor_spacing_m: 950.0
+  airgap_agent:
+    strict_minimizer: true
+  privacy_checker:
+    enabled: true
+  camel:
+    min_search_radius_m: 1000.0
+
+evaluation:
+  reid_thresholds_meters: [200, 500, 1000]
+  max_agent_steps: 10
+  api_max_concurrency: 12
+  max_ride_access_sec: 420.0

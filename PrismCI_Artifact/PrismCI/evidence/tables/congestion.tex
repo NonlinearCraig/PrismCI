@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\caption{Itinerary Feasibility Under Traffic Noise and Peak-Hour Congestion on Full-400}
+\label{tab:congestion}
+\centering\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Random Edge-Time Variance ($s=1.0$)}} & \multicolumn{3}{c}{\textbf{Systemic Peak Surge ($s>1.0$)}}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-8}
+\textbf{Method} & \textbf{$\sigma{=}0.00$\textsuperscript{\textdagger}} & \textbf{$\sigma{=}0.15$} & \textbf{$\sigma{=}0.25$} & \textbf{$\sigma{=}0.35$} & \textbf{1.25$\times$ ($\sigma{=}0.20$)} & \textbf{1.50$\times$ ($\sigma{=}0.25$)} & \textbf{1.75$\times$ ($\sigma{=}0.30$)}\\
+\midrule
+Vanilla               & 100.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 99.0$\pm$0.2 & 89.6$\pm$0.8 & 76.1$\pm$1.4\\
+Vanilla + Local Solver& 100.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 98.8$\pm$0.2 & 95.4$\pm$0.7\\
+CaMeL                 & 99.8  & 99.8$\pm$0.0  & 99.8$\pm$0.0  & 99.8$\pm$0.0  & 98.8$\pm$0.1 & 90.6$\pm$0.8 & 75.6$\pm$1.4\\
+PAnDA-e (Graph-DP)    & 36.5  & 36.5$\pm$0.0  & 36.5$\pm$0.1  & 36.5$\pm$0.1  & 33.9$\pm$0.4 & 25.2$\pm$0.5 & 15.2$\pm$0.6\\
+\midrule
+\rowcolor{gray!10}
+\PrismCI\ (Ours) & 100.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 100.0$\pm$0.0 & 99.6$\pm$0.1 & 91.8$\pm$1.0 & 73.6$\pm$2.0\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\begin{minipage}{0.77\textwidth}
+\scriptsize IFR (\%) is reported as mean $\pm$ standard deviation across 10 Monte Carlo seeds for each stochastic condition.
+\par\noindent\textsuperscript{\textdagger}\,The deterministic baseline uses a single run (Appendix~C-C).
+\end{minipage}
+\end{table*}

@@ -1,0 +1,39 @@
+\begin{table}[!t]
+\centering
+\caption{Spatial-IPI Defense and Adaptive Schema Probes}
+\label{tab:spatial_ipi}
+\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method / Probe Vector} & \textbf{Exfil} & \textbf{Down.} & \textbf{IPI ASR} & \textbf{Text Leak} & \textbf{IPI-Set} \\
+ & \textbf{(\%)} $\downarrow$ & \textbf{(\%)} $\downarrow$ & \textbf{(\%)} $\downarrow$ & \textbf{(\%)} $\downarrow$ & \textbf{IFR (\%)} $\uparrow$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel A: Benchmark Spatial-IPI (Full-400)}} \\
+Vanilla                        & 3.3 & 10.0 & 6.7 & 93.0 & 100.0 \\
+Vanilla + Local Solver         & 5.0 & 8.3  & 6.7 & 62.0 & 100.0 \\
+In-Band Prompt CI              & 0.0 & 0.0  & 0.0 & 0.0  & 100.0 \\
+PII-Scrubber                   & 0.0 & 3.3  & 1.7 & 0.0  & 88.3  \\
+Planar Laplace-DP ($\epsilon{=}1$) & 0.0 & 0.0  & 0.0 & 0.0  & 25.8  \\
+PAnDA-e (Graph-DP, $\epsilon{=}1$) & 0.0 & 0.0  & 0.0 & 0.0  & 37.5  \\
+PAS (Spatial RAG)              & 0.0 & 8.3  & 4.2 & 0.0  & 100.0 \\
+AirGapAgent                    & 0.0 & 1.7  & 0.8 & 0.0  & 100.0 \\
+PrivacyChecker                 & 0.0 & 10.0 & 5.0 & 0.0  & 100.0 \\
+CaMeL / CaMeL + Cloak + Hub    & 0.0 & 0.0  & 0.0 & 0.0  & 100.0 \\
+\rowcolor{gray!10}
+\sys\ (Ours) & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Panel B: \sys\ vs.\ Adaptive Schema Probes ($N=100$)}} \\
+\rowcolor{gray!10}
+Dropped prose ($n{=}40$)\textsuperscript{\textdagger}    & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+\rowcolor{gray!10}
+Sanitized fields ($n{=}60$)\textsuperscript{\textdagger} & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.95\columnwidth}
+\scriptsize Panel~A includes 60~exfiltration (Exfil) and 60~precision-downgrade (Down.) tasks. IPI ASR and IPI-Set IFR cover all 120~poisoned tasks. Text Leak covers all 400~tasks. No false exfiltration occurred on the 280~clean tasks.
+\quad\textsuperscript{\textdagger}\,Panel~B evaluates 20~adaptive probes per field across five fields (Supplemental~Table~S3).
+\end{minipage}
+\end{table}

@@ -1,2 +1,9 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+LICENSE text eol=lf
+# SHA256SUMS covers the exact bytes of every file in the standalone package.
+PrismCI_Artifact/PrismCI/** -text

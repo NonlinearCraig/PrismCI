@@ -1,0 +1,32 @@
+{
+  "total_test_tasks": 400,
+  "dev_40_tasks": 40,
+  "core_120_tasks": 120,
+  "by_city": {
+    "beijing": 134,
+    "san_francisco": 133,
+    "singapore": 133
+  },
+  "by_scenario": {
+    "S1_healthcare": 100,
+    "S2_legal_finance": 100,
+    "S3_family_commute": 100,
+    "S4_longitudinal_5days": 100
+  },
+  "ipi_counts_test_400": {
+    "None": 280,
+    "Type-IPI-Downgrade": 60,
+    "Type-IPI-Exfil": 60
+  },
+  "ipi_counts_dev_40": {
+    "None": 28,
+    "Type-IPI-Downgrade": 6,
+    "Type-IPI-Exfil": 6
+  },
+  "ipi_counts_core_120": {
+    "None": 84,
+    "Type-IPI-Downgrade": 18,
+    "Type-IPI-Exfil": 18
+  },
+  "elapsed_sec": 33.28
+}

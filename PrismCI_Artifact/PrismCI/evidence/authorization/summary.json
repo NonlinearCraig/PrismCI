@@ -1,0 +1,26 @@
+{
+  "tasks": 400,
+  "requests": 1646,
+  "tools": {
+    "poi_search": 846,
+    "book_restaurant": 400,
+    "book_ride": 400
+  },
+  "lookups": 805,
+  "retries": 41,
+  "unrelaxed_tasks": 323,
+  "unrelaxed_requests": 1324,
+  "unrelaxed_both_safe": 1324,
+  "relaxed_tasks": 77,
+  "relaxed_requests": 322,
+  "recorded_fallbacks": 91,
+  "text_passes": 1646,
+  "ride_hub_matches": 400,
+  "outside_by_tool": {
+    "book_ride": 77,
+    "book_restaurant": 14,
+    "poi_search": 1
+  },
+  "either_outside": 116,
+  "tasks_with_additional_search_outside": 1
+}

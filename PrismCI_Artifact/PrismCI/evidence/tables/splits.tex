@@ -1,0 +1,30 @@
+\begin{table}[!t]
+\caption{Task Distribution Across \bench\ Splits}
+\label{tab:splits}
+\centering\footnotesize\smallgap
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Partition / Subset} & \textbf{Full-400} & \textbf{Core-120} & \textbf{Dev-40\textsuperscript{\textdagger}} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{By City}} \\
+\quad Beijing & 134 & 43 & 18 \\
+\quad San Francisco & 133 & 41 & 16 \\
+\quad Singapore & 133 & 36 & 6 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{By Scenario}} \\
+\quad Each scenario (S1--S4) & 100 & 30 & 10 \\
+\quad \emph{of which complete 5-day S4 sessions} & \emph{20} & \emph{6} & \emph{2} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{By Spatial-IPI Status}} \\
+\quad Clean (unpoisoned) & 280 & 84 & 28 \\
+\quad Exfiltration IPI & 60 & 18 & 6 \\
+\quad Precision-downgrade IPI & 60 & 18 & 6 \\
+\midrule
+\textbf{Total tasks} & \textbf{400} & \textbf{120} & \textbf{40} \\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.95\columnwidth}
+\scriptsize \textsuperscript{\textdagger}\,Dev-40 $\subset$ Core-120 $\subset$ Full-400.
+\end{minipage}
+\end{table}

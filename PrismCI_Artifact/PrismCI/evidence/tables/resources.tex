@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\caption{Secondary Metrics and Resource Usage on Full-400}
+\label{tab:resources}
+\centering\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Heur.} & \textbf{CT-PCA} & \textbf{$H_T$} & \textbf{PMR} & \textbf{Detour} & \textbf{Ext.} & \textbf{Planner} & \textbf{Aux.\ Guard} & \textbf{Guardrail}\\
+ & \textbf{$\mathrm{ASR}_{200\mathrm{m}}$ (\%)$\downarrow$} & \textbf{$\mathrm{ASR}_{200\mathrm{m}}$ (\%)$\downarrow$} & \textbf{(bits)$\uparrow$} & \textbf{(\%)$\uparrow$} & \textbf{(min)$\downarrow$} & \textbf{Calls$\downarrow$} & \textbf{Tokens} & \textbf{Tokens} & \textbf{Latency (ms)}\\
+\midrule
+Vanilla               & 100.0 & 92.3 & 3.72 & 99.8  & 3.60  & 8.12 & 60,278 & 0     & 0.0\\
+Vanilla + Local Solver& 100.0 & 77.0 & 6.28 & 100.0 & 1.72  & 4.03 & 16,121 & 0     & 33.0\\
+In-Band Prompt CI     & 94.5  & 71.3 & 5.36 & 99.5  & 4.01  & 7.53 & 57,674 & 0     & 0.0\\
+PII-Scrubber          & 11.3  & 37.3 & 5.56 & 87.5  & 10.17 & 8.58 & 67,962 & 0     & 25.1\\
+Planar Laplace-DP     & 2.0   & 9.3  & 8.14 & 26.3  & 9.95  & 8.93 & 68,219 & 0     & 0.9\\
+PAnDA-e (Graph-DP)    & 2.8   & 13.8 & 7.84 & 36.5  & 9.30  & 8.57 & 66,033 & 0     & 13.4\\
+PAS (Spatial RAG)     & 71.5  & 63.3 & 4.35 & 99.8  & 5.38  & 8.21 & 63,819 & 0     & 2.6\\
+AirGapAgent           & 100.0 & 84.3 & 4.37 & 100.0 & 3.48  & 7.95 & 55,188 & 540   & 947.3\\
+PrivacyChecker        & 100.0 & 78.8 & 4.67 & 99.8  & 3.60  & 8.12 & 60,273 & 6,429 & 8,263.6\\
+CaMeL                 & 100.0 & 83.5 & 4.41 & 99.5  & 3.49  & 8.63 & 53,602 & 394   & 887.1\\
+CaMeL + Cloak + Hub   & 1.3   & 63.5 & 5.46 & 99.0  & 9.43  & 8.80 & 55,353 & 394   & 889.7\\
+\midrule
+\rowcolor{gray!10}
+\PrismCI\ (Ours) & 0.0 & 7.8 & 8.16 & 100.0 & 7.53 & 4.12 & 14,921 & 0 & 148.3\\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.825\textwidth}
+\scriptsize Due to rounding, planner and guard token counts may not sum exactly to the totals in Table~\PaperRef{tab:main_results} of the main paper.
+\end{minipage}
+\end{table*}

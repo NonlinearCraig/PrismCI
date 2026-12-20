@@ -1,0 +1,38 @@
+\begin{table}[!t]
+\caption{Default \PrismCI\ Runtime Parameters}
+\label{tab:parameters}
+\centering\footnotesize\smallgap
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Default Value}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{ST-CI Bounds}}\\
+\quad Shannon entropy floor & $H_{\min}$ & 6.5 bits\\
+\quad Min-entropy floor & $\eta_{\min}$ & 4.5 bits\\
+\quad Sensitive posterior mass cap & $\rho_{\max}$ & 0.15\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Discovery \& Local Sandbox}}\\
+\quad Reciprocal H3 range & $[r_{\min}, r_{\max}]$ & 4 to 9 (from $c_9$)\\
+\quad Public candidate floor & $k_{\min}$ & 5 candidates\\
+\quad Sandbox output truncation & $K$ & 5 candidates\\
+\quad Prism soft-decay rate\textsuperscript{\textdagger} & $\lambda$ & $1/300\text{ s}^{-1}$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Ride Staging \& Objective}}\\
+\quad Ride staging trigger radius & $d_{\text{trig}}$ & 600 m\\
+\quad Minimum hub separation & $d_{\min}$ & 750 m\\
+\quad Feeder access budget & $\delta_{\text{acc}}$ & 390 s\\
+\quad Separation reward weight & $\beta$ & 0.002 bits/m\\
+\quad Separation reward cap & $d_{\text{cap}}$ & $1{,}200$ m\\
+\quad Access penalty weight & $\mu$ & 0.005 bits/s\\
+\quad Min-entropy penalty weight & $\alpha_\eta$ & 8.0\\
+\quad Sensitive-mass penalty weight & $\alpha_\rho$ & 15.0\\
+\quad Hub catchment scale & $\sigma_{\text{hub}}$ & 550 m (arterial)\\
+ & & 620 m (mall gate)\\
+ & & 700 m (subway)\\
+\bottomrule
+\end{tabular}\par
+\vspace{2pt}
+\begin{minipage}{0.89\columnwidth}
+\scriptsize \textsuperscript{\textdagger}\,The decay rate $\lambda$ applies only to baselines and ablations with external routing (Appendix~A-B). \PrismCI\ computes routes locally.
+\end{minipage}
+\end{table}
